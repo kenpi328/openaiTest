@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SEO Meta Tag Visualizer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>SEO Meta Tag Visualizer</h1>
+      <div class="actions">
+        <button id="exportJson" class="secondary" disabled>Export JSON</button>
+        <a class="secondary" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta" target="_blank" rel="noreferrer">Docs</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel input-panel">
+        <form id="analyzeForm">
+          <label for="urlInput">URL</label>
+          <div class="row">
+            <input id="urlInput" type="url" placeholder="https://example.com" required />
+            <button id="analyzeBtn" type="submit">Analyze</button>
+          </div>
+          <p class="hint">We fetch the page server-side to avoid CORS.</p>
+        </form>
+        <div id="loading" class="loading hidden">Analyzing…</div>
+        <div id="error" class="error hidden"></div>
+      </section>
+
+      <section class="panel score-panel">
+        <div class="gauge" id="scoreGauge" aria-label="Score gauge">
+          <div class="gauge-inner">
+            <div id="scoreValue">—</div>
+            <div id="scoreLabel" class="muted">Score</div>
+          </div>
+        </div>
+        <ul id="issues" class="issues"></ul>
+      </section>
+
+      <section class="panel tags-panel">
+        <h2>Extracted Tags</h2>
+        <table class="tags-table" id="tagsTable">
+          <thead>
+            <tr><th>Tag</th><th>Status</th><th>Value</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="panel previews-panel">
+        <div class="preview">
+          <h3>Google Search Preview</h3>
+          <div class="search-preview" id="searchPreview">
+            <div class="title">—</div>
+            <div class="url">—</div>
+            <div class="desc">—</div>
+          </div>
+        </div>
+        <div class="preview">
+          <h3>Facebook/LinkedIn Preview</h3>
+          <div class="social-card" id="ogPreview">
+            <div class="thumb"></div>
+            <div class="meta">
+              <div class="site">—</div>
+              <div class="title">—</div>
+              <div class="desc">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="preview">
+          <h3>Twitter Preview</h3>
+          <div class="social-card" id="twPreview">
+            <div class="thumb"></div>
+            <div class="meta">
+              <div class="site">—</div>
+              <div class="title">—</div>
+              <div class="desc">—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Built for MVP validation · No data stored</footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+  </html>
+
